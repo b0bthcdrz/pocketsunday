@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pocket Sunday: Be at peace with what you spend and save</title>
+<meta name="description" content="Upload your bank or e-wallet statement once a week. On Sunday, see what bills are covered, what you saved, and what is left to spend, all in your own Google Sheet.">
+<meta name="claude:search" content="Pocket Sunday landing page. Pocket Sunday red hero, Weekly drop-in animated flow card in How it works, clock-based Auto/Light/Dark theme toggle, Google Sheet and Drive preview card, two-Sunday pricing cards, Crafted with love by AppworkZ footer, and non-overlapping 5-act Professor Hippo CFP choreography with cloud typewriter tooltip and delayed magnifier/cipher reveals.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,700&display=swap" rel="stylesheet">
+<script>
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  let saved = 'auto';
+  try {
+    const v = localStorage.getItem('ps-theme');
+    if (v === 'light' || v === 'dark' || v === 'auto') saved = v;
+  } catch (e) {}
+  const hr = new Date().getHours();
+  const clockTheme = (hr >= 6 && hr < 18) ? 'light' : 'dark';
+  root.dataset.themeMode = saved;
+  root.dataset.theme = saved === 'auto' ? clockTheme : saved;
+})();
+</script>
+<style>
+:root{
+  --red-100:#FEEFEB;--red-200:#FCD2CA;--red-300:#F5A599;--red-400:#EA6857;--red-500:#C5301F;--red-600:#A62017;--red-700:#881511;--red-800:#6B0B0B;--red-900:#460609;
+  --green-100:#E6F9F3;--green-200:#BFEEDD;--green-300:#8CD9BA;--green-400:#4ABF8C;--green-500:#239560;--green-600:#1A7F49;--green-700:#126835;--green-800:#0D4F23;--green-900:#073614;
+  --amber-100:#FFFAE0;--amber-200:#FEEEAE;--amber-300:#FCDA69;--amber-400:#F9C02F;--amber-500:#F5A70A;--amber-600:#D07B0B;--amber-700:#AD560B;--amber-800:#85370A;--amber-900:#5E1F08;
+  --paper:#F3F3F0;--paper-alt:#E9E8E3;--ink:#1A1B1E;--red:#C5301F;--redl:#EA6857;--pencil:#666A70;--pencil-dk:#BDBEBF;
+  --line:#CBCBC9;--line-dk:#45464A;--k-hover:#2F3137;--r-hover:#A62017;--focus:#F9C02F;
+  --bg:var(--paper);--surface:#FFFFFF;--surface-sub:#F8F8F5;--sec-alt:#ECEBE6;--fg:var(--ink);--muted:var(--pencil);--border:var(--line);
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    --bg:var(--ink);--surface:#232428;--surface-sub:#1E1F23;--sec-alt:#202126;--fg:var(--paper);--muted:var(--pencil-dk);--border:var(--line-dk);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:var(--ink);--surface:#232428;--surface-sub:#1E1F23;--sec-alt:#202126;--fg:var(--paper);--muted:var(--pencil-dk);--border:var(--line-dk);
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 21px/1.45 "Alegreya Sans",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden}
+.theme-ready body,.theme-ready .sec,.theme-ready .plan,.theme-ready .drop-card,.theme-ready .drop-back,.theme-ready .sheet-card,.theme-ready .sheet-bar,.theme-ready .sheet-drive,.theme-ready .cipher-status,.theme-ready .cloud-dot{transition:background-color .24s ease-out,color .24s ease-out,border-color .24s ease-out}
+.theme-ready .hippo-cloud-path{transition:fill .24s ease-out,stroke .24s ease-out}
+h1,h2,h3{font-family:"Satoshi",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.025em;margin:0}
+.in{position:relative;max-width:1060px;margin:0 auto;padding:0 44px}
+.logo{font:600 26px/1 "IBM Plex Sans",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+.logo i{font-style:normal;font-weight:400}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 18px/1 "IBM Plex Sans",Helvetica,Arial,sans-serif;padding:16px 26px;text-decoration:none;transition:background-color .18s ease-out,transform .18s ease-out,box-shadow .2s ease-out;cursor:pointer;border:0}
+.btn svg{flex:none;transition:transform .2s ease-out}
+.btn:hover svg.arr{transform:translateX(3px)}
+.k{background:var(--ink);color:var(--paper)}
+.k:hover{background:var(--k-hover)}.k:active{background:#494D55}
+.r{background:var(--red);color:var(--paper)}
+.r:hover{background:var(--r-hover)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* subtle animations */
+@keyframes cardRise{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes backSettle{
+  from{opacity:0;transform:rotate(-.8deg) translateY(14px)}
+  to{opacity:1;transform:rotate(-2.2deg) translateY(0)}
+}
+@keyframes slashDrift{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(-6px,8px,0)}
+}
+@keyframes dashFlow{
+  to{stroke-dashoffset:-24}
+}
+@keyframes hubPulse{
+  0%,100%{opacity:.22;transform:scale(1)}
+  55%{opacity:0;transform:scale(1.55)}
+}
+@keyframes rowHighlight{
+  0%,100%{background-color:transparent}
+  20%,42%{background-color:rgba(35,149,96,.1)}
+}
+@keyframes heartBeat{
+  0%,100%{transform:scale(1)}
+  14%{transform:scale(1.16)}
+  28%{transform:scale(1)}
+  42%{transform:scale(1.1)}
+  56%{transform:scale(1)}
+}
+@keyframes cursorBlink{
+  0%,49%{opacity:1}
+  50%,100%{opacity:0}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+  .js [data-reveal="d1"]{transition-delay:.08s}
+  .js [data-reveal="d2"]{transition-delay:.16s}
+  .js [data-reveal="d3"]{transition-delay:.24s}
+  .js [data-reveal].is-in{opacity:1;transform:none}
+  .drop-card{animation:cardRise .65s cubic-bezier(.22,1,.36,1) .12s both}
+  .drop-back{animation:backSettle .75s cubic-bezier(.22,1,.36,1) .18s both}
+  .flow-dash{animation:dashFlow 2.1s linear infinite}
+  .hub-ring{transform-box:fill-box;transform-origin:center;animation:hubPulse 3s ease-out infinite}
+  .sheet-row.hi{animation:rowHighlight 5.5s ease-in-out infinite}
+  .love-ic{animation:heartBeat 3.8s ease-in-out infinite}
+}
+
+/* hero */
+.hero,.cta{position:relative;isolation:isolate;overflow:hidden;background:var(--red);color:var(--paper)}
+.hero::before,.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 88% 92%,rgba(70,6,9,.16) 0%,transparent 65%);pointer-events:none;z-index:-1}
+.slash{position:absolute;z-index:-1;font:700 1000px/.8 "Satoshi",sans-serif;color:#B32B1C;pointer-events:none;user-select:none;letter-spacing:0}
+.hero .slash{right:-60px;top:-120px}
+.cta .slash{font-size:640px;right:6%;top:-170px}
+.hero .logo i{color:var(--ink)}
+
+/* nav */
+.nav{position:relative;z-index:65;display:flex;justify-content:flex-start;align-items:center;gap:0;flex-wrap:wrap;padding-top:26px}
+.nav a{color:inherit;text-decoration:none}
+.nv{display:flex;align-items:center;margin-left:auto;gap:14px}
+.links{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+.links>li{position:relative}
+.links>li>a,.links>li>button,.signin{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;font:400 19px/1 "Alegreya Sans",sans-serif;color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:8px;transition:background-color .15s ease-out,text-decoration-color .15s ease-out}
+.links>li>a:hover,.links>li>button:hover,.links>li>button[aria-expanded="true"]{background:#B32B1C}
+.chev{transition:transform .15s ease-out}
+.links button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.acts{display:flex;align-items:center;gap:14px;padding-left:16px;border-left:1px solid rgba(243,243,240,.35)}
+.signin:hover{text-decoration-color:currentColor}
+@media (min-width:761px){.signin{margin-right:-12px}}
+
+/* theme switcher */
+.tsw{display:inline-flex;align-items:center;gap:2px;padding:3px;background:rgba(26,27,30,.22);border:1px solid rgba(243,243,240,.22)}
+.tsw button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 9px;border:0;background:transparent;color:rgba(243,243,240,.88);font:500 13px/1 "IBM Plex Sans",sans-serif;cursor:pointer;transition:background-color .16s ease-out,color .16s ease-out}
+.tsw button:hover{color:var(--paper);background:rgba(243,243,240,.12)}
+.tsw button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.tsw svg{flex:none}
+
+.ddp{position:absolute;top:calc(100% + 14px);left:0;width:330px;background:var(--paper);color:var(--ink);padding:10px;box-shadow:0 6px 8px rgba(26,27,30,.14);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease-out,transform .15s ease-out,visibility 0s linear .15s}
+.ddp::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;background:radial-gradient(circle at 7px 6px,var(--red) 4.5px,transparent 5px) 0 0/14px 12px repeat-x}
+.ddp::after{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.dd.open .ddp{opacity:1;visibility:visible;transform:none;transition:opacity .15s ease-out,transform .15s ease-out}
+.ddp a{display:grid;gap:2px;padding:12px 14px 12px 24px;position:relative;transition:background-color .12s ease-out}
+.ddp a b{font:600 16px/1.2 "IBM Plex Sans",sans-serif}
+.ddp a span{font-size:16px;line-height:1.35;color:var(--pencil)}
+.ddp a:hover,.ddp a:focus-visible{background:var(--paper-alt);outline-offset:-3px}
+.menu-t{display:none}
+
+/* hero body */
+.hbody{padding:68px 0 96px;max-width:520px;position:relative;z-index:2}
+.hero h1{font-size:clamp(42px,5.6vw,68px);line-height:1.02;letter-spacing:-.03em;margin-bottom:22px}
+.hero h1 em{font-style:normal;font-weight:400;letter-spacing:-.02em}
+/* Act 1: Lightweight torch illumination on H1 */
+.js .hero h1.torch-headline{
+  opacity:.46;
+  transition:opacity .45s cubic-bezier(.22,1,.36,1),text-shadow .45s ease;
+}
+.js .hero h1.torch-headline.lit{
+  opacity:1;
+  text-shadow:0 0 22px rgba(255,244,196,.36);
+}
+.js .hero h1.torch-headline.torch-dimmed{
+  opacity:1;
+  text-shadow:none;
+}
+.lead{font-size:23px;line-height:1.42;max-width:34ch;margin:0 0 32px}
+.hacts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ghost{font:500 17px/1 "IBM Plex Sans",sans-serif;color:var(--paper);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px;opacity:.92}
+.ghost:hover{opacity:1}
+.hnote{display:flex;align-items:center;gap:8px;margin:16px 0 0;font:400 15px/1.4 "IBM Plex Sans",sans-serif;opacity:.86}
+
+/* Dedicated non-overlapping Hippo docks (tailored per act + cloud placement) */
+.hippo-dock{width:156px;height:152px;flex:none;pointer-events:none}
+.hero-dock{position:absolute;right:48px;bottom:14px;width:280px;height:368px;z-index:2}
+.how-dock{width:156px;height:158px;margin:28px 0 0 0}
+.own-dock{width:156px;height:158px;margin:26px 0 0 auto}
+.pricing-dock{width:332px;height:292px;align-self:center}
+.cta-dock{width:308px;height:288px}
+
+/* Weekly drop-in animated card (inside #how) */
+.drop-wrap{position:relative;width:100%;max-width:520px;margin-top:6px}
+.drop-back{position:absolute;inset:0;background:var(--paper-alt);border:1px solid var(--border);transform:rotate(-2.2deg);transform-origin:bottom right;z-index:1}
+.drop-card{position:relative;z-index:2;width:100%;background:var(--surface);color:var(--fg);border:1px solid var(--border);padding:26px 26px 22px;box-shadow:0 10px 28px rgba(26,27,30,.08)}
+.drop-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.drop-hd b{font:700 21px/1 "Satoshi",sans-serif}
+.drop-hd small{font:600 11px/1 "IBM Plex Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:var(--surface-sub);border:1px solid var(--border);padding:5px 8px}
+.flow-svg{display:block;width:100%;height:auto}
+.flow-svg .fl-line{stroke:#1A1B1E;stroke-opacity:.26}
+.flow-svg .fl-box{fill:#FFFFFF;stroke:#CBCBC9}
+.flow-svg .fl-txt{fill:#1A1B1E}
+.flow-svg .fl-mut{fill:#666A70}
+.flow-svg .fl-div{stroke:#E9E8E3}
+.flow-svg .fl-neg{fill:#C5301F}
+.flow-svg .fl-sav{fill:#1A7F49}
+.drop-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:13px;border-top:1px solid var(--border);font:500 13.5px/1 "IBM Plex Sans",sans-serif;color:var(--muted)}
+.drop-sync{display:inline-flex;align-items:center;gap:6px;color:var(--green-600)}
+
+/* sections */
+.sec{padding:96px 0;position:relative}
+.sec.alt{background:var(--sec-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.two{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+.sec h2{font-size:clamp(34px,4.3vw,50px);line-height:1.06;margin-bottom:20px}
+.sec p{margin:0 0 12px;max-width:36ch;color:var(--muted)}
+
+/* Act 2 (#how): Magnifier Unblur + Lens Sweep */
+.how-stage{position:relative}
+.js .how-blur-target{
+  filter:blur(7.5px);
+  opacity:.72;
+  transition:filter .95s cubic-bezier(.22,1,.36,1),opacity .85s ease;
+}
+.js .how-stage.unblurred .how-blur-target{
+  filter:blur(0);
+  opacity:1;
+}
+.lens-sweep{
+  position:absolute;
+  inset:-14px -18px;
+  pointer-events:none;
+  z-index:6;
+  opacity:0;
+  background:linear-gradient(108deg,transparent 0%,transparent 34%,rgba(255,255,255,.32) 47%,rgba(255,244,200,.42) 50%,rgba(255,255,255,.18) 54%,transparent 68%,transparent 100%);
+  transform:translateX(-75%);
+}
+:root[data-theme="dark"] .lens-sweep{
+  background:linear-gradient(108deg,transparent 0%,transparent 34%,rgba(255,240,180,.16) 47%,rgba(255,248,210,.24) 50%,rgba(255,240,180,.12) 54%,transparent 68%,transparent 100%);
+}
+.how-stage.sweeping .lens-sweep{
+  animation:lensScan 1.15s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes lensScan{
+  0%{opacity:0;transform:translateX(-65%)}
+  20%{opacity:1}
+  80%{opacity:.9}
+  100%{opacity:0;transform:translateX(75%)}
+}
+
+/* ownership & mini google sheet preview + Act 3 Caesar Cipher & Unfold */
+.cipher-status{
+  display:inline-flex;align-items:center;gap:7px;
+  margin-bottom:14px;
+  padding:5px 10px;
+  background:var(--surface);border:1px solid var(--border);
+  font:600 11.5px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--muted);
+}
+.cipher-status.decoding{background:var(--red-100);border-color:var(--red-300);color:var(--red-700)}
+.cipher-status.decoded{background:var(--green-100);border-color:var(--green-200);color:var(--green-700)}
+
+.sec .stm{position:relative;font:400 clamp(30px,4.2vw,48px)/1.12 "Satoshi",sans-serif;letter-spacing:-.02em;max-width:19ch;margin:0 0 22px;color:inherit}
+.stm .hang{position:absolute;left:-.6em;color:var(--red);font-weight:700}
+.stm .u{white-space:nowrap;background:linear-gradient(176deg,transparent 46%,var(--hl) 46%,var(--hl) 90%,transparent 90%);padding:0 .1em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;--hl:#F5A599}
+
+.own-right{display:flex;flex-direction:column}
+.unfold-stage{perspective:1200px}
+.sheet-card{background:var(--surface);border:1px solid var(--border);overflow:hidden}
+.js .unfold-stage .sheet-card{
+  transform-origin:top center;
+  transform:rotateX(-48deg) scaleY(.76);
+  opacity:.3;
+  transition:transform 1.05s cubic-bezier(.22,1,.36,1),opacity .85s ease;
+}
+.js .unfold-stage.unfolded .sheet-card{
+  transform:rotateX(0deg) scaleY(1);
+  opacity:1;
+}
+.sheet-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--surface-sub);border-bottom:1px solid var(--border);font:500 14px/1 "IBM Plex Sans",sans-serif}
+.sheet-file{display:inline-flex;align-items:center;gap:8px}
+.sheet-tag{font-size:12px;color:var(--green-600);background:var(--green-100);padding:4px 8px}
+.sheet-grid{width:100%;border-collapse:collapse;font:400 14px/1.35 "IBM Plex Sans",sans-serif}
+.sheet-grid th{text-align:left;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:9px 14px;border-bottom:1px solid var(--border);background:var(--surface-sub)}
+.sheet-grid td{padding:10px 14px;border-bottom:1px solid rgba(203,203,201,.55)}
+.sheet-grid tr:last-child td{border-bottom:0}
+.sheet-grid .num{text-align:right;font-weight:500}
+.sheet-grid .neg{color:var(--red)}
+.sheet-grid .sav{color:var(--green-600)}
+.sheet-grid .mut{color:var(--muted)}
+.sheet-drive{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;border-top:1px solid var(--border);background:var(--surface-sub);font:400 13px/1.3 "IBM Plex Sans",sans-serif;color:var(--muted)}
+.drive-pill{display:inline-flex;align-items:center;gap:6px;color:var(--fg);font-weight:500}
+
+/* pricing */
+.pr-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.pr-lead-col{max-width:600px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.pr-head{max-width:540px}
+.pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
+.plan{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);padding:32px 30px;position:relative;transition:transform .2s ease-out,border-color .2s ease-out}
+.plan:hover{transform:translateY(-3px)}
+.plan.feat{border-top:4px solid var(--red)}
+.plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.plan-name{font:700 22px/1.1 "Satoshi",sans-serif}
+.tag{font:600 12px/1 "IBM Plex Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;background:var(--red-100);color:var(--red-700)}
+.price{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.price b{font:700 46px/1 "IBM Plex Sans",sans-serif;letter-spacing:-.03em}
+.price span{font:400 18px/1 "IBM Plex Sans",sans-serif;color:var(--muted)}
+.subp{font:400 16px/1.4 "IBM Plex Sans",sans-serif;color:var(--muted);margin:0 0 24px}
+.plist{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;flex:1}
+.plist li{display:flex;gap:10px;font-size:19px;line-height:1.35;align-items:baseline}
+.plist li::before{content:"/";font:700 16px/1 "Satoshi",sans-serif;color:var(--red);flex:none}
+.plan .btn{width:100%}
+
+/* cta & footer */
+.cta{padding:76px 0}
+.cta .in{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-copy{max-width:410px}
+.cta h2{font-size:clamp(32px,4.2vw,50px);line-height:1.06;max-width:18ch}
+.cta-sub{margin:10px 0 0;font-size:20px;opacity:.92}
+.cta-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cta.hippo-arrived .cta-right .btn.k{animation:ctaGlow 2s ease-in-out infinite}
+@keyframes ctaGlow{
+  0%,100%{box-shadow:0 4px 14px rgba(26,27,30,.22),0 0 0 0 rgba(255,244,190,.65)}
+  50%{box-shadow:0 6px 20px rgba(26,27,30,.28),0 0 0 10px rgba(255,244,190,0)}
+}
+
+footer{background:#141518;color:rgba(243,243,240,.72);padding:40px 0;font-size:17px}
+footer .in{display:flex;gap:18px 28px;align-items:center;flex-wrap:wrap}
+footer svg.ft-logo{width:72px;height:auto}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+.ft-credit{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:400 16px/1 "IBM Plex Sans",sans-serif;color:rgba(243,243,240,.84)}
+.ft-credit strong{color:var(--paper);font-weight:600}
+.love-ic{display:inline-block;color:var(--redl);flex:none}
+
+/* =========================================================
+   LIGHTWEIGHT HERO-SCOPED TORCH SPOTLIGHT
+   ========================================================= */
+.torch-overlay{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:3;
+  opacity:0;
+  transition:opacity .24s ease-out;
+}
+.torch-overlay.on{opacity:1}
+
+/* =========================================================
+   PROFESSOR HIPPO, CFP — 5-ACT CHOREOGRAPHED COMPANION
+   Cloud-shaped larger tooltip with typewriter effect &
+   per-act directional placement (top / right / left)
+   ========================================================= */
+.hippo-stage{
+  --hero-scale:1.72;
+  --hero-note-lift:-96px;
+  position:fixed;
+  left:0;
+  top:0;
+  z-index:50;
+  width:156px;
+  height:148px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  pointer-events:none;
+}
+
+/* Bigger fluffy cloud-shaped tooltip */
+.hippo-note{
+  position:absolute;
+  left:50%;
+  bottom:154px;
+  width:332px;
+  min-height:132px;
+  padding:34px 54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--fg);
+  font:500 13.5px/1.4 "IBM Plex Sans",sans-serif;
+  text-align:center;
+  pointer-events:auto;
+  transform:translate3d(-50%,0,0);
+  filter:drop-shadow(0 10px 22px rgba(26,27,30,.16));
+  transition:opacity .26s ease,transform .32s cubic-bezier(.22,1,.36,1);
+}
+.hippo-cloud-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:visible;
+  z-index:0;
+}
+.hippo-cloud-path{
+  fill:var(--surface);
+  stroke:var(--border);
+  stroke-width:2.2;
+  stroke-linejoin:round;
+}
+
+/* Cloud trail bubbles pointing toward Hippo */
+.cloud-dot{
+  position:absolute;
+  border-radius:50%;
+  background:var(--surface);
+  border:1.8px solid var(--border);
+  pointer-events:none;
+  z-index:0;
+}
+.cloud-dot-a{
+  width:14px;
+  height:14px;
+  bottom:-10px;
+  left:50%;
+  margin-left:-7px;
+}
+.cloud-dot-b{
+  width:8.5px;
+  height:8.5px;
+  bottom:-22px;
+  left:50%;
+  margin-left:-4.25px;
+}
+
+.hippo-note-inner{
+  position:relative;
+  z-index:1;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hippo-note-body{
+  display:block;
+  width:100%;
+  color:var(--fg);
+}
+.type-cursor{
+  display:inline-block;
+  width:2px;
+  height:1em;
+  margin-left:2px;
+  vertical-align:-0.14em;
+  background:var(--red);
+  opacity:0;
+}
+.hippo-note.is-typing .type-cursor{
+  opacity:1;
+  animation:cursorBlink .72s steps(1) infinite;
+}
+.hippo-note-x{
+  position:absolute;
+  top:50%;
+  right:22px;
+  z-index:2;
+  width:20px;
+  height:20px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:var(--muted);
+  font:600 15px/1 "IBM Plex Sans",sans-serif;
+  display:grid;
+  place-items:center;
+  padding:0;
+  cursor:pointer;
+  transform:translateY(-50%);
+  transition:background-color .15s ease,color .15s ease;
+}
+.hippo-note-x:hover{
+  color:var(--fg);
+  background:rgba(26,27,30,.06);
+}
+
+/* Act 1 (Hero): lifted cleanly above scaled Professor Hippo */
+.hippo-stage[data-act="hero"]:not(.scroll-follow) .hippo-note{
+  transform:translate3d(-50%,var(--hero-note-lift),0);
+}
+.hippo-stage.note-hidden[data-act="hero"]:not(.scroll-follow) .hippo-note{
+  transform:translate3d(-50%,calc(var(--hero-note-lift) + 8px),0);
+}
+
+/* Act 2 (#how): Cloud positioned to the RIGHT of Professor Hippo */
+.hippo-stage[data-act="how"] .hippo-note{
+  left:calc(50% + 90px);
+  right:auto;
+  bottom:16px;
+  transform:translate3d(0,0,0);
+}
+.hippo-stage[data-act="how"] .cloud-dot-a{
+  bottom:auto;
+  top:52%;
+  left:-10px;
+  right:auto;
+  margin-left:0;
+}
+.hippo-stage[data-act="how"] .cloud-dot-b{
+  bottom:auto;
+  top:61%;
+  left:-23px;
+  right:auto;
+  margin-left:0;
+}
+.hippo-stage.note-hidden[data-act="how"] .hippo-note{
+  transform:translate3d(-8px,0,0);
+}
+
+/* Act 3 (#ownership): Cloud positioned to the LEFT of Professor Hippo */
+.hippo-stage[data-act="ownership"] .hippo-note{
+  left:auto;
+  right:calc(50% + 90px);
+  bottom:16px;
+  transform:translate3d(0,0,0);
+}
+.hippo-stage[data-act="ownership"] .cloud-dot-a{
+  bottom:auto;
+  top:52%;
+  left:auto;
+  right:-10px;
+  margin-left:0;
+}
+.hippo-stage[data-act="ownership"] .cloud-dot-b{
+  bottom:auto;
+  top:61%;
+  left:auto;
+  right:-23px;
+  margin-left:0;
+}
+.hippo-stage.note-hidden[data-act="ownership"] .hippo-note{
+  transform:translate3d(8px,0,0);
+}
+
+/* Hidden state (Acts 1 scroll-follow, 4, 5) */
+.hippo-stage.note-hidden .hippo-note{
+  opacity:0;
+  pointer-events:none;
+  transform:translate3d(-50%,8px,0);
+}
+
+.hippo-actor{
+  position:relative;
+  width:146px;
+  height:134px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:auto;
+  cursor:pointer;
+  transform-origin:center bottom;
+  transition:transform .38s cubic-bezier(.22,1,.36,1);
+}
+.hippo-actor:hover{transform:scale(1.05)}
+.hippo-stage[data-act="hero"]:not(.scroll-follow) .hippo-actor{
+  transform:scale(var(--hero-scale));
+}
+.hippo-stage[data-act="hero"]:not(.scroll-follow) .hippo-actor:hover{
+  transform:scale(calc(var(--hero-scale) * 1.03));
+}
+.hippo-stage.is-flying .hippo-actor{transform:rotate(-12deg) scale(1.06)}
+
+.hippo-svg{
+  width:144px;
+  height:132px;
+  overflow:visible;
+}
+.hippo-stage.is-flying .hippo-svg{animation:flySwoop .55s ease-in-out infinite}
+@keyframes flySwoop{0%,100%{transform:translate3d(0,-3px,0) rotate(-3deg)}50%{transform:translate3d(0,4px,0) rotate(4deg)}}
+
+/* Torch OFF visual state when scrolling down */
+.hippo-stage.torch-off #torch-lens{fill:#6B7280}
+.hippo-stage.torch-off #torch-switch{transform:translateX(3px);fill:#8E94A0}
+
+.form-hippo,.form-crab,.prop{display:none}
+.hippo-stage[data-act="hero"] .form-hippo,
+.hippo-stage[data-act="how"] .form-hippo,
+.hippo-stage[data-act="ownership"] .form-hippo,
+.hippo-stage[data-act="cta"] .form-hippo{display:block}
+.hippo-stage[data-act="pricing"] .form-crab{display:block}
+
+.hippo-stage[data-act="hero"] .prop-torch{display:block}
+.hippo-stage[data-act="how"] .prop-magnifier{display:block}
+.hippo-stage[data-act="ownership"] .prop-cipher{display:block}
+.hippo-stage[data-act="cta"] .prop-point{display:block}
+.hippo-stage.is-flying .prop-cape{display:block}
+
+/* Prop animations — Magnifier & Cipher Wheel activate once Hippo is in place (.is-using-tool) */
+.magnifier-arm{
+  transform-origin:92px 84px;
+  transform:rotate(-14deg) translate(-2px,4px);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+.hippo-stage.is-using-tool .magnifier-arm{
+  animation:magSweep 1.65s ease-in-out infinite;
+}
+@keyframes magSweep{
+  0%,100%{transform:rotate(-8deg) translate(2px,-2px)}
+  50%{transform:rotate(16deg) translate(8px,-7px)}
+}
+.magnifier-lens{transition:fill .35s ease}
+.hippo-stage.is-using-tool .magnifier-lens{
+  fill:rgba(255,248,200,.72);
+}
+
+.cipher-wheel-inner{transform-origin:106px 86px}
+.cipher-wheel-outer{transform-origin:106px 86px}
+.hippo-stage.is-using-tool .cipher-wheel-inner{animation:wheelSpin 2.2s linear infinite}
+.hippo-stage.is-using-tool .cipher-wheel-outer{animation:wheelSpinRev 4.4s linear infinite}
+@keyframes wheelSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes wheelSpinRev{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+
+.crab-claw-l{transform-origin:34px 72px;animation:clawSnapL 1.1s ease-in-out infinite}
+.crab-claw-r{transform-origin:110px 72px;animation:clawSnapR 1.1s ease-in-out infinite}
+@keyframes clawSnapL{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-16deg) scale(1.06)}65%{transform:rotate(6deg)}}
+@keyframes clawSnapR{0%,100%{transform:rotate(0deg)}45%{transform:rotate(16deg) scale(1.06)}65%{transform:rotate(-6deg)}}
+
+.money-eye-sign{transform-box:fill-box;transform-origin:center;animation:moneyPulse 1.3s ease-in-out infinite}
+@keyframes moneyPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+.float-dollar{animation:dollarRise 2s ease-out infinite}
+.float-dollar.d2{animation-delay:.65s}
+.float-dollar.d3{animation-delay:1.3s}
+@keyframes dollarRise{0%{opacity:0;transform:translateY(8px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.15)}}
+
+.point-arm{transform-origin:104px 82px;animation:pointBounce 1.1s ease-in-out infinite}
+@keyframes pointBounce{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+
+.cape-flap{transform-origin:48px 72px;animation:capeWave .35s ease-in-out infinite alternate}
+@keyframes capeWave{from{transform:skewY(-5deg) scaleX(.96)}to{transform:skewY(5deg) scaleX(1.06)}}
+
+.poof-ring{
+  position:absolute;
+  inset:10px;
+  border-radius:50%;
+  border:3px dashed #4ABF8C;
+  opacity:0;
+  pointer-events:none;
+}
+.hippo-stage.crab-poof .poof-ring{animation:poofPop .6s ease-out forwards}
+@keyframes poofPop{
+  0%{opacity:1;transform:scale(.4) rotate(0deg)}
+  100%{opacity:0;transform:scale(1.55) rotate(65deg)}
+}
+
+/* dark mode component accents */
+:root[data-theme="dark"] .n,:root[data-theme="dark"] .stm .hang,:root[data-theme="dark"] .plist li::before{color:var(--redl)}
+:root[data-theme="dark"] .stm .u{--hl:#881511}
+:root[data-theme="dark"] .sheet-grid td{border-bottom-color:rgba(69,70,74,.6)}
+:root[data-theme="dark"] .st-ic{background:var(--red-900);color:var(--red-200)}
+:root[data-theme="dark"] .chip.ok,:root[data-theme="dark"] .sheet-tag,:root[data-theme="dark"] .cipher-status.decoded{background:var(--green-900);border-color:var(--green-800);color:var(--green-300)}
+:root[data-theme="dark"] .cipher-status.decoding{background:var(--red-900);border-color:var(--red-700);color:var(--red-200)}
+:root[data-theme="dark"] .sheet-grid .neg{color:var(--redl)}
+:root[data-theme="dark"] .sheet-grid .sav{color:var(--green-400)}
+:root[data-theme="dark"] .plan.feat{border-top-color:var(--redl)}
+:root[data-theme="dark"] .tag{background:var(--red-900);color:var(--red-200)}
+:root[data-theme="dark"] .plan .k{background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .plan .k:hover{background:#DCDCD7}
+:root[data-theme="dark"] .ddp{background:#232428;color:var(--paper);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .ddp a span{color:var(--pencil-dk)}
+:root[data-theme="dark"] .ddp a:hover,:root[data-theme="dark"] .ddp a:focus-visible{background:#2D2F36}
+:root[data-theme="dark"] .hippo-note{filter:drop-shadow(0 12px 28px rgba(0,0,0,.48))}
+:root[data-theme="dark"] .hippo-note-x:hover{background:rgba(243,243,240,.1)}
+:root[data-theme="dark"] .type-cursor{background:var(--redl)}
+:root[data-theme="dark"] .drop-back{background:#1B1C20}
+:root[data-theme="dark"] .drop-card{box-shadow:0 14px 32px rgba(0,0,0,.32)}
+:root[data-theme="dark"] .drop-sync{color:var(--green-400)}
+:root[data-theme="dark"] .flow-svg .fl-line{stroke:#F3F3F0;stroke-opacity:.32}
+:root[data-theme="dark"] .flow-svg .fl-box{fill:#1E1F23;stroke:#45464A}
+:root[data-theme="dark"] .flow-svg .fl-txt{fill:#F3F3F0}
+:root[data-theme="dark"] .flow-svg .fl-mut{fill:#BDBEBF}
+:root[data-theme="dark"] .flow-svg .fl-div{stroke:#33353B}
+:root[data-theme="dark"] .flow-svg .fl-neg{fill:var(--redl)}
+:root[data-theme="dark"] .flow-svg .fl-sav{fill:var(--green-400)}
+
+/* responsive */
+@media (max-width:960px){
+  .hbody{padding:48px 0 18px;max-width:none}
+  .hero-dock{position:static;width:276px;height:312px;margin:8px 0 22px auto}
+  .hippo-stage{--hero-scale:1.42;--hero-note-lift:-54px}
+  .hero .slash{display:none}
+  .hippo-note{width:300px;min-height:124px;padding:32px 48px;font-size:13px}
+  .hippo-note-x{right:19px}
+}
+@media (max-width:760px){
+  .in{padding:0 22px}
+  .two,.pr-grid{grid-template-columns:1fr;gap:34px}
+  .hbody{padding:48px 0 14px}
+  .drop-wrap{max-width:none}
+  .drop-back,.hero .slash{display:none}
+  .cta .slash{font-size:300px;top:-60px}
+  .stm .hang{position:static;margin-right:.15em}
+  .sec{padding:64px 0}
+  .ft-credit{margin-left:0}
+  .hippo-stage{width:136px;height:128px;--hero-scale:1.34;--hero-note-lift:-42px}
+  .hippo-actor{width:126px;height:116px}
+  .hippo-svg{width:124px;height:114px}
+  .hippo-note{width:274px;min-height:118px;bottom:134px;padding:30px 44px;font-size:12.5px}
+  .hippo-note-x{right:17px;width:18px;height:18px;font-size:14px}
+  .hero-dock{width:256px;height:278px;margin:6px 0 20px auto}
+  .how-dock{width:136px;height:136px;margin:20px 0 0 0}
+  .own-dock{width:136px;height:136px;margin:20px 0 0 auto}
+  .pricing-dock{width:256px;height:242px;margin:18px 0 0 auto}
+  .cta-dock{width:256px;height:242px}
+  .hippo-stage[data-act="how"] .hippo-note{left:calc(50% + 76px);bottom:12px}
+  .hippo-stage[data-act="ownership"] .hippo-note{right:calc(50% + 76px);bottom:12px}
+  .menu-t{display:inline-flex;align-items:center;gap:10px;margin-left:auto;background:none;border:0;color:inherit;font:600 17px/1 "IBM Plex Sans",sans-serif;padding:10px 0;cursor:pointer}
+  .menu-t i{width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor;transition:box-shadow .15s}
+  .menu-t[aria-expanded="true"] i{box-shadow:none}
+  .nv{display:none;position:absolute;top:calc(100% + 12px);left:-22px;right:-22px;margin:0;flex-direction:column;align-items:stretch;gap:8px;background:var(--surface);color:var(--fg);padding:12px 22px 22px;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+  .nav.open .nv{display:flex}
+  .links{flex-direction:column}
+  .links>li>a,.links>li>button{width:100%;justify-content:space-between;padding:14px 0;font-size:20px}
+  .links>li>a:hover,.links>li>button:hover,.links>li>button[aria-expanded="true"]{background:none}
+  .ddp{position:static;width:auto;box-shadow:none;background:var(--surface-sub);color:var(--fg);display:none;opacity:1;visibility:visible;transform:none}
+  .ddp::before,.ddp::after{display:none}
+  .dd.open .ddp{display:grid}
+  .acts{margin:8px 0 0;padding:16px 0 0;border-left:0;border-top:1px solid var(--border);flex-direction:column;align-items:stretch;gap:12px}
+  .tsw{width:100%;background:var(--surface-sub);border-color:var(--border)}
+  .tsw button{flex:1;padding:9px 8px;color:var(--muted)}
+  .tsw button:hover{color:var(--fg);background:transparent}
+  .tsw button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+  .signin{justify-content:center}
+}
+@media (max-width:520px){
+  /* Stack cloud cleanly above hippo on very narrow phones so it never clips off-screen */
+  .how-dock,.own-dock{width:248px;height:242px;margin:18px auto 0}
+  .hippo-stage[data-act="how"] .hippo-note,
+  .hippo-stage[data-act="ownership"] .hippo-note{
+    left:50%;
+    right:auto;
+    bottom:134px;
+    transform:translate3d(-50%,0,0);
+  }
+  .hippo-stage.note-hidden[data-act="how"] .hippo-note,
+  .hippo-stage.note-hidden[data-act="ownership"] .hippo-note{
+    transform:translate3d(-50%,8px,0);
+  }
+  .hippo-stage[data-act="how"] .cloud-dot-a,
+  .hippo-stage[data-act="ownership"] .cloud-dot-a{
+    top:auto;
+    bottom:-10px;
+    left:50%;
+    right:auto;
+    margin-left:-7px;
+  }
+  .hippo-stage[data-act="how"] .cloud-dot-b,
+  .hippo-stage[data-act="ownership"] .cloud-dot-b{
+    top:auto;
+    bottom:-22px;
+    left:50%;
+    right:auto;
+    margin-left:-4.25px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .how-blur-target{filter:none!important;opacity:1!important}
+  .js .unfold-stage .sheet-card{transform:none!important;opacity:1!important}
+  .js .hero h1.torch-headline{opacity:1!important;filter:none!important}
+  .type-cursor{display:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 200 100"><rect width="200" height="100" fill="#F3F3F0"/><text x="100" y="68" text-anchor="middle" style="font:600 54px 'IBM Plex Sans',sans-serif;letter-spacing:-.02em" fill="#1A1B1E">P<tspan fill="#C5301F" font-weight="400"> / </tspan>S</text></symbol></defs></svg>
+
+<header class="hero" id="top" data-act-section="hero">
+  <span class="slash" aria-hidden="true">/</span>
+  <!-- Lightweight Hero-scoped Vector Torch Spotlight -->
+  <svg class="torch-overlay" id="torch-overlay" aria-hidden="true">
+    <defs>
+      <linearGradient id="torchWideGrad" gradientUnits="userSpaceOnUse" x1="900" y1="500" x2="180" y2="180">
+        <stop offset="0%" stop-color="#FFFBE0" stop-opacity="0.22"/>
+        <stop offset="45%" stop-color="#FFE999" stop-opacity="0.12"/>
+        <stop offset="85%" stop-color="#FFE27A" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#FFE27A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="torchBeamGrad" gradientUnits="userSpaceOnUse" x1="900" y1="500" x2="180" y2="180">
+        <stop offset="0%" stop-color="#FFFBE0" stop-opacity="0.44"/>
+        <stop offset="38%" stop-color="#FFE999" stop-opacity="0.22"/>
+        <stop offset="80%" stop-color="#FFE27A" stop-opacity="0.10"/>
+        <stop offset="100%" stop-color="#FFE27A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="torchCoreGrad" gradientUnits="userSpaceOnUse" x1="900" y1="500" x2="180" y2="180">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+        <stop offset="48%" stop-color="#FFF6C4" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#FFE88A" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="torchHaloGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF7C8" stop-opacity="0.26"/>
+        <stop offset="55%" stop-color="#FFE896" stop-opacity="0.10"/>
+        <stop offset="100%" stop-color="#FFE896" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="torchFlareGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFDE8" stop-opacity="0.92"/>
+        <stop offset="45%" stop-color="#FFE999" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#FFE999" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <ellipse id="torch-halo" cx="0" cy="0" rx="180" ry="90" fill="url(#torchHaloGrad)"/>
+    <polygon id="torch-beam-wide" points="0,0 0,0 0,0 0,0" fill="url(#torchWideGrad)"/>
+    <polygon id="torch-beam-poly" points="0,0 0,0 0,0 0,0" fill="url(#torchBeamGrad)"/>
+    <polygon id="torch-beam-core" points="0,0 0,0 0,0 0,0" fill="url(#torchCoreGrad)"/>
+    <circle id="torch-flare" cx="0" cy="0" r="24" fill="url(#torchFlareGrad)"/>
+  </svg>
+  <div class="in">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="#top">Pocket <i>/</i> Sunday</a>
+      <button class="menu-t" type="button" aria-expanded="false" aria-controls="nv"><span>Menu</span><i aria-hidden="true"></i></button>
+      <div class="nv" id="nv">
+        <ul class="links">
+          <li><a href="#how">How it works</a></li>
+          <li class="dd">
+            <button type="button" aria-expanded="false" aria-controls="dd1"><span class="lbl">Learn</span> <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <div class="ddp" id="dd1">
+              <a href="#ownership"><b>Your Google Sheet</b><span>Where all your rows and receipts end up.</span></a>
+              <a href="#how"><b>Weekly drop-in</b><span>How messy bank files turn into one summary.</span></a>
+              <a href="#pricing"><b>Pricing</b><span>Two free Sundays, then $49 a year or $4.99 a month.</span></a>
+            </div>
+          </li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+        <div class="acts">
+          <div class="tsw" role="group" aria-label="Color theme">
+            <button type="button" data-mode="auto" aria-pressed="true" title="Auto by clock: Light 6 AM to 6 PM, Dark 6 PM to 6 AM">
+              <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Auto</span>
+            </button>
+            <button type="button" data-mode="light" aria-pressed="false" title="Always use light mode">
+              <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Light</span>
+            </button>
+            <button type="button" data-mode="dark" aria-pressed="false" title="Always use dark mode">
+              <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.8 10.2A5.3 5.3 0 0 1 5.8 3.2a5.5 5.5 0 1 0 7 7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span>Dark</span>
+            </button>
+          </div>
+          <a class="signin" href="/signin">Sign in</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hbody">
+      <h1 class="torch-headline" id="hero-headline">Be at peace with what you <em>spend and save.</em></h1>
+      <p class="lead">Drop in your bank or e-wallet file once a week. On Sunday, open one page to see what bills are covered, what went into savings, and what is left to spend. Everything lands in your own Google Sheet, without sharing a bank password.</p>
+      <div class="hacts">
+        <a class="btn k" href="#pricing">
+          <span>Try 2 Sundays free</span>
+          <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="ghost" href="#how">See how it works</a>
+      </div>
+      <p class="hnote">
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 4v4c0 3.3 2.3 5.8 5.5 6.5 3.2-.7 5.5-3.2 5.5-6.5V4L8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m5.6 8 1.6 1.6 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>No card needed. Manual tracking stays free.</span>
+      </p>
+    </div>
+
+    <!-- Dedicated Act 1 dock in the bottom-right of the hero -->
+    <div class="hippo-dock hero-dock" data-dock="hero" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main>
+  <!-- ACT 2: #how — Delayed Magnifier Unblur + Weekly drop-in animated card -->
+  <section class="sec" id="how" data-act-section="how">
+    <div class="in how-stage" id="how-stage">
+      <div class="lens-sweep" aria-hidden="true"></div>
+      <div class="two">
+        <div>
+          <div class="how-blur-target" data-reveal>
+            <h2>Five minutes on Sunday. Nothing to log all week.</h2>
+            <p>You do not need to tag every coffee or stick to a strict monthly budget. If you miss a week, just pick up on the next one.</p>
+          </div>
+          <!-- Dedicated Act 2 dock on the left so cloud sits cleanly to the RIGHT of Hippo -->
+          <div class="hippo-dock how-dock" data-dock="how" aria-hidden="true"></div>
+        </div>
+
+        <div class="drop-wrap how-blur-target" data-reveal="d1">
+          <div class="drop-back" aria-hidden="true"></div>
+          <div class="drop-card" aria-label="Animated diagram showing bank CSV, e-wallet PDF, and receipt photo flowing into your Google Sheet">
+            <div class="drop-hd">
+              <b>Weekly drop-in</b>
+              <small>No bank login</small>
+            </div>
+            <svg class="flow-svg" viewBox="0 0 372 146" role="img" aria-label="Bank CSV, E-Wallet PDF, and Receipt JPG flow cleanly into your Google Sheet">
+              <g class="fl-line" fill="none" stroke-width="1.6">
+                <path class="flow-dash" stroke-dasharray="4 4" d="M114 27 H132 C152 27 152 73 173 73 H232"/>
+                <path class="flow-dash" stroke-dasharray="4 4" d="M114 73 H232"/>
+                <path class="flow-dash" stroke-dasharray="4 4" d="M114 119 H132 C152 119 152 73 173 73 H232"/>
+              </g>
+
+              <g font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500">
+                <rect class="fl-box" x="2" y="10" width="112" height="34"/>
+                <rect x="10" y="19" width="16" height="16" fill="#FEEFEB"/>
+                <text x="18" y="30.5" text-anchor="middle" fill="#C5301F" font-size="9" font-weight="700">C</text>
+                <text class="fl-txt" x="33" y="31">Bank CSV</text>
+
+                <rect class="fl-box" x="2" y="56" width="112" height="34"/>
+                <rect x="10" y="65" width="16" height="16" fill="#FFFAE0"/>
+                <text x="18" y="76.5" text-anchor="middle" fill="#AD560B" font-size="9" font-weight="700">P</text>
+                <text class="fl-txt" x="33" y="77">E-Wallet PDF</text>
+
+                <rect class="fl-box" x="2" y="102" width="112" height="34"/>
+                <rect x="10" y="111" width="16" height="16" fill="#E6F9F3"/>
+                <text x="18" y="122.5" text-anchor="middle" fill="#126835" font-size="9" font-weight="700">R</text>
+                <text class="fl-txt" x="33" y="123">Receipt JPG</text>
+              </g>
+
+              <circle class="hub-ring" cx="173" cy="73" r="17" fill="#C5301F"/>
+              <circle cx="173" cy="73" r="16" fill="#C5301F"/>
+              <text x="173" y="79" text-anchor="middle" fill="#F3F3F0" font-family="Satoshi, sans-serif" font-size="17" font-weight="700">/</text>
+
+              <g font-family="IBM Plex Sans, sans-serif">
+                <rect class="fl-box" x="232" y="18" width="138" height="110"/>
+                <rect x="232" y="18" width="138" height="24" fill="#1A7F49"/>
+                <text x="242" y="34" fill="#FFFFFF" font-size="10.5" font-weight="600">Your Google Sheet</text>
+
+                <text class="fl-mut" x="242" y="59" font-size="10">Bills covered</text>
+                <text class="fl-neg" x="360" y="59" text-anchor="end" font-size="10.5" font-weight="600">-$1,150</text>
+                <line class="fl-div" x1="242" y1="67" x2="360" y2="67" stroke-width="1"/>
+
+                <text class="fl-mut" x="242" y="83" font-size="10">Saved</text>
+                <text class="fl-sav" x="360" y="83" text-anchor="end" font-size="10.5" font-weight="600">-$450</text>
+                <line class="fl-div" x1="242" y1="91" x2="360" y2="91" stroke-width="1"/>
+
+                <text class="fl-txt" x="242" y="112" font-size="10.5" font-weight="600">Left to spend</text>
+                <text class="fl-txt" x="360" y="113" text-anchor="end" font-size="13" font-weight="700">$800</text>
+              </g>
+            </svg>
+            <div class="drop-foot">
+              <span>3 files matched</span>
+              <span class="drop-sync">
+                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.2 6.3 11.5 13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Synced to Google Sheet
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 3: #ownership — Delayed Caesar Cipher Decipher + Sheet Unfold -->
+  <section class="sec alt" id="ownership" data-act-section="ownership">
+    <div class="in two">
+      <div data-reveal>
+        <div class="cipher-status" id="cipher-status" aria-live="polite">CAESAR +3 · LOCKED</div>
+        <h2 class="stm"><span class="hang" aria-hidden="true">/</span><span data-cipher-text="Every row goes into ">Hyhub urz jrhv lqwr </span><span class="u" data-cipher-text="your own">brxu rzq</span><span data-cipher-text=" Google Sheet."> Jrrjoh Vkhhw.</span></h2>
+        <p data-cipher-text="Receipt photos stay in your Google Drive. We never ask for your bank login, and we do not run ads or push loan offers. If you decide to leave later, your spreadsheet and photos stay right where they are.">Uhfhlsz skrwsv vwdbr lq brxu Jrrjoh Gulyh. Zh qhyhu dvn iru brxu edqn orjlq, dqg zh gr qrw uxq dgv ru sxvk ordq riihuv. Li brx ghflgh wr ohdyh odwhu, brxu vsuhdgvkhhw dqg skrwsv vwdb uljkw zkhuh wkhb duh.</p>
+      </div>
+
+      <div class="own-right">
+        <div class="unfold-stage" id="unfold-stage">
+          <div class="sheet-card" aria-label="Preview of Pocket Sunday rows stored in your Google Sheet">
+            <div class="sheet-bar">
+              <span class="sheet-file">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5" fill="#1A7F49"/><path d="M5 6h6M5 9h6M5 12h4" stroke="#FFFFFF" stroke-width="1.3"/></svg>
+                <span data-cipher-text="Pocket_Sunday_2026">Srfnhw_Vxqgdb_2026</span>
+              </span>
+              <span class="sheet-tag">Your Drive</span>
+            </div>
+            <table class="sheet-grid">
+              <thead>
+                <tr><th>Date</th><th>Item</th><th>Note</th><th class="num">Amount</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Dec 18</td><td data-cipher-text="Paycheck">Sdb fk hfn</td><td class="mut">Fortnightly</td><td class="num">$2,400</td></tr>
+                <tr><td>Dec 19</td><td data-cipher-text="Rent">Uhqw</td><td class="mut">Due Tue</td><td class="num neg">-$1,150</td></tr>
+                <tr class="sheet-row hi"><td>Dec 20</td><td data-cipher-text="Savings">Vdylqjv</td><td class="mut">Auto-moved</td><td class="num sav">-$450</td></tr>
+                <tr><td>Dec 20</td><td data-cipher-text="Wallet top-up">Zdoohw wrs-xs</td><td class="mut">Matched</td><td class="num mut">$0</td></tr>
+              </tbody>
+            </table>
+            <div class="sheet-drive">
+              <span class="drive-pill">
+                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7l3 3v8H3v-11Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                Receipts/Dec-20-groceries.jpg
+              </span>
+              <span>100% owned by you</span>
+            </div>
+          </div>
+        </div>
+        <!-- Dedicated Act 3 dock on the right so cloud sits cleanly to the LEFT of Hippo -->
+        <div class="hippo-dock own-dock" data-dock="ownership" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4: #pricing — Mr. Crab with Money Eyes! (Cloud stays ABOVE) -->
+  <section class="sec" id="pricing" data-act-section="pricing">
+    <div class="in">
+      <div class="pr-top" data-reveal>
+        <div class="pr-lead-col">
+          <div class="pr-head">
+            <h2>Two Sundays free, then simple pricing.</h2>
+            <p>Try automatic imports for two Sundays without adding a card. Cancel whenever you want and keep all your files.</p>
+          </div>
+        </div>
+        <!-- Dedicated Act 4 dock cleanly on the right of pricing header -->
+        <div class="hippo-dock pricing-dock" data-dock="pricing" aria-hidden="true"></div>
+      </div>
+
+      <div class="pr-grid">
+        <article class="plan feat" data-reveal="d1">
+          <div class="plan-top">
+            <span class="plan-name">Yearly</span>
+            <span class="tag">Save 18%</span>
+          </div>
+          <div class="price"><b>$49</b><span>/ year</span></div>
+          <p class="subp">Works out to $4.08 a month, billed once a year.</p>
+          <ul class="plist">
+            <li>Bank CSV, PDF, and e-wallet imports</li>
+            <li>Auto-matched transfers between your own accounts</li>
+            <li>Receipt scans saved straight to your Google Drive</li>
+            <li>Rows synced to your own Google Sheet</li>
+          </ul>
+          <a class="btn r" href="/start?plan=annual">
+            <span>Start 2 free Sundays</span>
+            <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+
+        <article class="plan" data-reveal="d2">
+          <div class="plan-top">
+            <span class="plan-name">Monthly</span>
+          </div>
+          <div class="price"><b>$4.99</b><span>/ month</span></div>
+          <p class="subp">Pay month to month and stop anytime.</p>
+          <ul class="plist">
+            <li>Bank CSV, PDF, and e-wallet imports</li>
+            <li>Auto-matched transfers between your own accounts</li>
+            <li>Receipt scans saved straight to your Google Drive</li>
+            <li>Skip a week anytime without breaking your sheet</li>
+          </ul>
+          <a class="btn k" href="/start?plan=monthly">
+            <span>Start 2 free Sundays</span>
+            <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 5: #cta — Hippo flies inside with cape & points at CTA button! (Cloud stays ABOVE) -->
+  <section class="cta" id="cta" data-act-section="cta">
+    <span class="slash" aria-hidden="true">/</span>
+    <div class="in">
+      <div class="cta-copy" data-reveal>
+        <h2>Try it this Sunday.</h2>
+        <p class="cta-sub">Two free weeks of imports. Your Google Sheet stays yours.</p>
+      </div>
+      <div class="cta-right">
+        <div class="hippo-dock cta-dock" data-dock="cta" aria-hidden="true"></div>
+        <a class="btn k" href="/start" data-reveal="d1">
+          <span>Start with Google</span>
+          <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <svg class="ft-logo" viewBox="0 0 200 100" aria-label="Pocket / Sunday"><use href="#lg" width="200" height="100"/></svg>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <span class="ft-credit">
+      <span>Crafted with</span>
+      <svg class="love-ic" width="15" height="15" viewBox="0 0 16 16" role="img" aria-label="love"><path fill="currentColor" d="M8 14.2 6.9 13.2C3.1 9.8 1 7.8 1 5.3 1 3.3 2.5 1.8 4.5 1.8c1.2 0 2.4.6 3.1 1.5.7-.9 1.9-1.5 3.1-1.5 2 0 3.5 1.5 3.5 3.5 0 2.5-2.1 4.5-5.9 7.9L8 14.2Z"/></svg>
+      <span>by <strong>AppworkZ</strong></span>
+    </span>
+  </div>
+</footer>
+
+<!-- =========================================================
+     PROFESSOR HIPPO, CFP — 5-ACT CHOREOGRAPHED COMPANION
+     ========================================================= -->
+<aside class="hippo-stage" id="hippo-stage" data-act="hero" aria-label="Professor Hippo, CFP guide">
+  <div class="hippo-note" id="hippo-note" role="status" aria-live="polite">
+    <svg class="hippo-cloud-svg" viewBox="0 0 320 124" preserveAspectRatio="none" aria-hidden="true">
+      <path class="hippo-cloud-path" d="M34 30 C42 6, 92 4, 112 19 C132 2, 188 2, 208 19 C228 4, 278 6, 286 30 C318 36, 318 88, 288 94 C280 118, 230 120, 210 105 C190 122, 130 122, 110 105 C90 120, 40 118, 32 94 C2 88, 2 36, 34 30 Z"/>
+    </svg>
+    <span class="cloud-dot cloud-dot-a" aria-hidden="true"></span>
+    <span class="cloud-dot cloud-dot-b" aria-hidden="true"></span>
+    <button type="button" class="hippo-note-x" id="hippo-note-x" aria-label="Hide professor note" title="Hide note">×</button>
+    <div class="hippo-note-inner">
+      <span class="hippo-note-body">
+        <span class="hippo-note-text" id="hippo-note-text">Hi, I'm Professor Hippo, CFP. Shining a light on your calm Sunday!</span><span class="type-cursor" aria-hidden="true"></span>
+      </span>
+    </div>
+  </div>
+
+  <div class="hippo-actor" id="hippo-actor" tabindex="0" role="button" aria-label="Replay Professor Hippo action">
+    <div class="poof-ring" aria-hidden="true"></div>
+
+    <svg class="hippo-svg" viewBox="0 0 144 132" aria-hidden="true">
+      <g class="hippo-bob">
+        <!-- Heroic Flying Cape (appears during flight into #cta) -->
+        <g class="prop prop-cape">
+          <path class="cape-flap" d="M46 66 C20 62, 4 74, -10 92 C14 96, 34 94, 52 88 Z" fill="#F9C02F" stroke="#85370A" stroke-width="2"/>
+          <path d="M10 54 L-12 58 M6 68 L-16 74" stroke="#FFFAE0" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+        </g>
+
+        <!-- ================= FORM 1: PROFESSOR HIPPO ================= -->
+        <g class="form-hippo">
+          <ellipse cx="72" cy="118" rx="34" ry="7" fill="rgba(26,27,30,.18)"/>
+
+          <!-- Ears -->
+          <ellipse cx="44" cy="40" rx="8.5" ry="9.5" fill="#8B869E" stroke="#1A1B1E" stroke-width="2.2"/>
+          <ellipse cx="44" cy="40" rx="4.2" ry="5" fill="#F5A599"/>
+          <ellipse cx="100" cy="40" rx="8.5" ry="9.5" fill="#8B869E" stroke="#1A1B1E" stroke-width="2.2"/>
+          <ellipse cx="100" cy="40" rx="4.2" ry="5" fill="#F5A599"/>
+
+          <!-- Professor jacket torso & vermilion tie -->
+          <path d="M40 84 C40 66, 104 66, 104 84 L108 110 C108 115, 36 115, 36 110 Z" fill="#2E323C" stroke="#1A1B1E" stroke-width="2.2"/>
+          <path d="M62 82 L72 95 L82 82 Z" fill="#F3F3F0"/>
+          <polygon points="72,88 68,108 72,112 76,108" fill="#C5301F"/>
+          <path d="M55 83 L63 97 L50 100 Z" fill="#23262E"/>
+          <path d="M89 83 L81 97 L94 100 Z" fill="#23262E"/>
+          <!-- Gold CFP lapel pin -->
+          <circle cx="88" cy="96" r="4" fill="#F9C02F" stroke="#1A1B1E" stroke-width="1.3"/>
+          <circle cx="88" cy="96" r="1.3" fill="#85370A"/>
+
+          <!-- Head & rounded hippo snout -->
+          <ellipse cx="72" cy="59" rx="31" ry="25" fill="#8B869E" stroke="#1A1B1E" stroke-width="2.2"/>
+          <ellipse cx="72" cy="70" rx="25" ry="15.5" fill="#B1ACC2" stroke="#1A1B1E" stroke-width="2.2"/>
+
+          <!-- Nostrils & warm smile -->
+          <ellipse cx="62" cy="67" rx="3.2" ry="2.2" fill="#545063"/>
+          <ellipse cx="82" cy="67" rx="3.2" ry="2.2" fill="#545063"/>
+          <path d="M60 76 Q72 82 84 76" fill="none" stroke="#1A1B1E" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Eyes & Round Professor Spectacles -->
+          <circle cx="59" cy="54" r="3.4" fill="#1A1B1E"/>
+          <circle cx="85" cy="54" r="3.4" fill="#1A1B1E"/>
+          <circle cx="57.8" cy="52.8" r="1.1" fill="#FFFFFF"/>
+          <circle cx="83.8" cy="52.8" r="1.1" fill="#FFFFFF"/>
+          <circle cx="59" cy="54" r="8.5" fill="rgba(255,255,255,.22)" stroke="#D07B0B" stroke-width="2.3"/>
+          <circle cx="85" cy="54" r="8.5" fill="rgba(255,255,255,.22)" stroke="#D07B0B" stroke-width="2.3"/>
+          <line x1="67.5" y1="54" x2="76.5" y2="54" stroke="#D07B0B" stroke-width="2.3"/>
+
+          <!-- Mortarboard Cap + Golden Tassel -->
+          <polygon points="72,13 108,26 72,38 36,26" fill="#282B33" stroke="#1A1B1E" stroke-width="2"/>
+          <path d="M51 31 L51 39 Q72 45 93 39 L93 31" fill="#1A1B1E" stroke="#1A1B1E" stroke-width="2"/>
+          <path d="M72 25 Q96 29 102 44" fill="none" stroke="#F9C02F" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="102" cy="46" r="3.2" fill="#F9C02F"/>
+
+          <!-- ACT 1 PROP: Golden Torch / Flashlight dynamically aimed up-left at H1 -->
+          <g class="prop prop-torch">
+            <circle cx="36" cy="88" r="8" fill="#8B869E" stroke="#1A1B1E" stroke-width="2.2"/>
+            <g id="torch-group" transform="translate(28,82) rotate(32)">
+              <rect x="-12" y="-5" width="24" height="10" rx="3" fill="#2E323C" stroke="#1A1B1E" stroke-width="2"/>
+              <polygon points="-12,-5 -23,-11 -23,11 -12,5" fill="#F5A70A" stroke="#1A1B1E" stroke-width="2"/>
+              <ellipse id="torch-lens" cx="-23" cy="0" rx="3.2" ry="10" fill="#FFFAE0"/>
+              <rect id="torch-switch" x="-3" y="-7.2" width="6" height="3" rx="1" fill="#C5301F"/>
+            </g>
+          </g>
+
+          <!-- ACT 2 PROP: Brass Magnifying Glass -->
+          <g class="prop prop-magnifier">
+            <g class="magnifier-arm">
+              <circle cx="102" cy="92" r="8" fill="#8B869E" stroke="#1A1B1E" stroke-width="2.2"/>
+              <line x1="103" y1="88" x2="114" y2="75" stroke="#85370A" stroke-width="5.5" stroke-linecap="round"/>
+              <circle class="magnifier-lens" cx="122" cy="64" r="15" fill="rgba(186,230,253,.48)" stroke="#D07B0B" stroke-width="3.6"/>
+              <path d="M114 58 A10 10 0 0 1 124 53" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- ACT 3 PROP: Spinning Caesar Cipher Brass Wheel -->
+          <g class="prop prop-cipher">
+            <circle cx="96" cy="94" r="8" fill="#8B869E" stroke="#1A1B1E" stroke-width="2.2"/>
+            <g class="cipher-wheel-outer">
+              <circle cx="106" cy="86" r="20" fill="#FFFAE0" stroke="#AD560B" stroke-width="2.6"/>
+              <circle cx="106" cy="86" r="16" fill="none" stroke="#D07B0B" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <text x="106" y="72" text-anchor="middle" font-size="6.5" font-weight="700" fill="#85370A" font-family="IBM Plex Mono,monospace">A</text>
+              <text x="120" y="88" text-anchor="middle" font-size="6.5" font-weight="700" fill="#85370A" font-family="IBM Plex Mono,monospace">H</text>
+              <text x="106" y="103" text-anchor="middle" font-size="6.5" font-weight="700" fill="#85370A" font-family="IBM Plex Mono,monospace">N</text>
+              <text x="92" y="88" text-anchor="middle" font-size="6.5" font-weight="700" fill="#85370A" font-family="IBM Plex Mono,monospace">T</text>
+            </g>
+            <g class="cipher-wheel-inner">
+              <circle cx="106" cy="86" r="11" fill="#FEEEAE" stroke="#85370A" stroke-width="1.8"/>
+              <text x="106" y="88.5" text-anchor="middle" font-size="7" font-weight="700" fill="#C5301F" font-family="IBM Plex Mono,monospace">-3</text>
+            </g>
+            <polygon points="106,63 103,69 109,69" fill="#C5301F"/>
+          </g>
+
+          <!-- ACT 5 PROP: Enthusiastic Pointing Arm toward CTA Button -->
+          <g class="prop prop-point">
+            <g class="point-arm">
+              <path d="M98 86 L124 82" stroke="#2E323C" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="122" cy="82" r="7.5" fill="#8B869E" stroke="#1A1B1E" stroke-width="2"/>
+              <path d="M126 80 L141 79" stroke="#8B869E" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M126 80 L141 79" stroke="#1A1B1E" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+              <path d="M145 73 L151 79 L145 85" fill="none" stroke="#FFFAE0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- ================= FORM 2: MR. CRAB, CFP (Act 4 Pricing!) ================= -->
+        <g class="form-crab">
+          <ellipse cx="72" cy="119" rx="36" ry="7" fill="rgba(26,27,30,.18)"/>
+
+          <text class="float-dollar" x="22" y="42" font-size="15" font-weight="700" fill="#1A7F49" font-family="IBM Plex Mono,monospace">$</text>
+          <text class="float-dollar d2" x="114" y="38" font-size="16" font-weight="700" fill="#1A7F49" font-family="IBM Plex Mono,monospace">$</text>
+          <text class="float-dollar d3" x="98" y="20" font-size="12" font-weight="700" fill="#239560" font-family="IBM Plex Mono,monospace">$</text>
+
+          <path d="M44 100 L30 112 M50 105 L40 116 M100 100 L114 112 M94 105 L104 116" stroke="#A62017" stroke-width="4" stroke-linecap="round"/>
+
+          <g class="crab-claw-l">
+            <path d="M40 82 Q24 76 20 62" fill="none" stroke="#C5301F" stroke-width="8" stroke-linecap="round"/>
+            <path d="M18 64 C5 56, 4 36, 19 34 C22 44, 24 49, 24 49 C29 44, 33 38, 34 36 C42 46, 37 64, 22 66 Z" fill="#EA6857" stroke="#6B0B0B" stroke-width="2.3"/>
+          </g>
+          <g class="crab-claw-r">
+            <path d="M104 82 Q120 76 124 62" fill="none" stroke="#C5301F" stroke-width="8" stroke-linecap="round"/>
+            <path d="M126 64 C139 56, 140 36, 125 34 C122 44, 120 49, 120 49 C115 44, 111 38, 110 36 C102 46, 107 64, 122 66 Z" fill="#EA6857" stroke="#6B0B0B" stroke-width="2.3"/>
+          </g>
+
+          <ellipse cx="72" cy="84" rx="34" ry="24" fill="#EA6857" stroke="#6B0B0B" stroke-width="2.4"/>
+          <path d="M42 92 Q72 103 102 92 L98 106 Q72 114 46 106 Z" fill="#93C5FD" stroke="#1E3A8A" stroke-width="2"/>
+          <rect x="65" y="96" width="14" height="8" rx="2" fill="#F9C02F" stroke="#5E1F08" stroke-width="1.6"/>
+          <path d="M52 80 Q72 94 92 80" fill="none" stroke="#6B0B0B" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M57 83 Q72 91 87 83" fill="#FFFFFF" stroke="#6B0B0B" stroke-width="1.4"/>
+
+          <path d="M57 64 L54 44 M87 64 L90 44" stroke="#EA6857" stroke-width="7.5" stroke-linecap="round"/>
+          <circle cx="53" cy="41" r="13" fill="#E6F9F3" stroke="#126835" stroke-width="2.6"/>
+          <circle cx="91" cy="41" r="13" fill="#E6F9F3" stroke="#126835" stroke-width="2.6"/>
+          <text class="money-eye-sign" x="53" y="47" text-anchor="middle" font-size="18" font-weight="700" fill="#126835" font-family="IBM Plex Mono,monospace">$</text>
+          <text class="money-eye-sign" x="91" y="47" text-anchor="middle" font-size="18" font-weight="700" fill="#126835" font-family="IBM Plex Mono,monospace">$</text>
+
+          <!-- Keeps his tiny CFP Mortarboard Hat -->
+          <polygon points="72,11 96,20 72,29 48,20" fill="#282B33" stroke="#1A1B1E" stroke-width="1.8"/>
+          <path d="M72 20 Q88 22 93 31" fill="none" stroke="#F9C02F" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="93" cy="32" r="2.6" fill="#F9C02F"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</aside>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const nav = document.querySelector('.nav');
+  const dd = nav.querySelector('.dd'), ddb = dd.querySelector('button'), items = [...dd.querySelectorAll('.ddp a')];
+  const mt = nav.querySelector('.menu-t');
+  const hoverable = matchMedia('(hover:hover) and (min-width:761px)');
+  let t;
+  const set = open => { dd.classList.toggle('open', open); ddb.setAttribute('aria-expanded', open); };
+  const mset = o => { nav.classList.toggle('open', o); mt.setAttribute('aria-expanded', o); mt.querySelector('span').textContent = o ? 'Close' : 'Menu'; };
+  ddb.addEventListener('click', () => set(!dd.classList.contains('open')));
+  dd.addEventListener('mouseenter', () => { if (hoverable.matches) { clearTimeout(t); set(true); } });
+  dd.addEventListener('mouseleave', () => { if (hoverable.matches) t = setTimeout(() => set(false), 180); });
+  dd.addEventListener('keydown', e => {
+    const i = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') { set(false); ddb.focus(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); set(true); items[(i + 1) % items.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); set(true); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+  dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) set(false); });
+  nav.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => { set(false); mset(false); }));
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); if (!nav.contains(e.target)) mset(false); });
+  mt.addEventListener('click', () => mset(!nav.classList.contains('open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { mset(false); mt.focus(); } });
+
+  // Theme switcher with clock-based Auto (Light 06:00-17:59, Dark 18:00-05:59)
+  const themeBtns = [...document.querySelectorAll('.tsw button[data-mode]')];
+  const getClockTheme = () => {
+    const h = new Date().getHours();
+    return (h >= 6 && h < 18) ? 'light' : 'dark';
+  };
+  const applyTheme = (mode, save) => {
+    const resolved = mode === 'auto' ? getClockTheme() : mode;
+    root.dataset.themeMode = mode;
+    root.dataset.theme = resolved;
+    themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    if (save) {
+      try { localStorage.setItem('ps-theme', mode); } catch (e) {}
+    }
+  };
+  applyTheme(root.dataset.themeMode || 'auto', false);
+  requestAnimationFrame(() => root.classList.add('theme-ready'));
+  themeBtns.forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.mode, true)));
+  setInterval(() => {
+    if (root.dataset.themeMode === 'auto') applyTheme('auto', false);
+  }, 60000);
+
+  // Subtle scroll reveals
+  const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const els = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reducedMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(el => el.classList.add('is-in'));
+  }
+
+  // =========================================================
+  // CAESAR CIPHER (+3 -> -3) ENGINE FOR #ownership
+  // =========================================================
+  const cipherNodes = [...document.querySelectorAll('[data-cipher-text]')];
+  const cipherStatus = document.getElementById('cipher-status');
+  const unfoldStage = document.getElementById('unfold-stage');
+  let cipherTimer = null;
+  let cipherDone = false;
+
+  const caesarShift = (str, shift) => {
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      if (c >= 65 && c <= 90) out += String.fromCharCode(((c - 65 + shift + 26) % 26) + 65);
+      else if (c >= 97 && c <= 122) out += String.fromCharCode(((c - 97 + shift + 26) % 26) + 97);
+      else out += str[i];
+    }
+    return out;
+  };
+
+  const resetCipher = () => {
+    if (cipherTimer) { clearInterval(cipherTimer); cipherTimer = null; }
+    cipherDone = false;
+    unfoldStage.classList.remove('unfolded');
+    cipherStatus.className = 'cipher-status';
+    cipherStatus.textContent = 'CAESAR +3 · LOCKED';
+    cipherNodes.forEach(el => {
+      el.textContent = caesarShift(el.getAttribute('data-cipher-text'), 3);
+    });
+  };
+
+  const runCaesarDecipher = () => {
+    if (cipherTimer) { clearInterval(cipherTimer); cipherTimer = null; }
+    cipherStatus.className = 'cipher-status decoding';
+    cipherStatus.textContent = 'SHIFT -3 · DECIPHERING...';
+
+    const originals = cipherNodes.map(el => el.getAttribute('data-cipher-text'));
+    let step = 0;
+    const totalSteps = 24;
+    setTimeout(() => unfoldStage.classList.add('unfolded'), 200);
+
+    cipherTimer = setInterval(() => {
+      step++;
+      const ratio = step / totalSteps;
+      cipherNodes.forEach((el, idx) => {
+        const plain = originals[idx];
+        const revealCount = Math.floor(plain.length * ratio);
+        const restShift = Math.max(1, 3 - Math.floor(ratio * 2));
+        el.textContent = plain.slice(0, revealCount) + caesarShift(plain.slice(revealCount), restShift);
+      });
+      if (step >= totalSteps) {
+        clearInterval(cipherTimer);
+        cipherTimer = null;
+        cipherDone = true;
+        cipherNodes.forEach((el, idx) => { el.textContent = originals[idx]; });
+        cipherStatus.className = 'cipher-status decoded';
+        cipherStatus.textContent = 'CAESAR -3 · DECIPHERED';
+      }
+    }, 34);
+  };
+
+  if (reducedMotion) {
+    cipherNodes.forEach(el => { el.textContent = el.getAttribute('data-cipher-text'); });
+    unfoldStage.classList.add('unfolded');
+    cipherStatus.className = 'cipher-status decoded';
+    cipherStatus.textContent = 'CAESAR -3 · DECIPHERED';
+    cipherDone = true;
+  } else {
+    resetCipher();
+  }
+
+  // =========================================================
+  // PROFESSOR HIPPO, CFP — 5-ACT CHOREOGRAPHY
+  // - Cloud tooltip with typewriter effect
+  // - Act 2 right of Hippo, Act 3 left of Hippo, Acts 4 & 5 above
+  // - Synchronized delay on #how unblur and #ownership cipher
+  //   until Hippo arrives in place & uses magnifier / cipher wheel
+  // =========================================================
+  const stage = document.getElementById('hippo-stage');
+  const actor = document.getElementById('hippo-actor');
+  const noteEl = document.getElementById('hippo-note');
+  const noteText = document.getElementById('hippo-note-text');
+  const noteClose = document.getElementById('hippo-note-x');
+
+  const heroEl = document.getElementById('top');
+  const heroHeadline = document.getElementById('hero-headline');
+  const torchOverlay = document.getElementById('torch-overlay');
+  const torchWide = document.getElementById('torch-beam-wide');
+  const torchPoly = document.getElementById('torch-beam-poly');
+  const torchCore = document.getElementById('torch-beam-core');
+  const torchHalo = document.getElementById('torch-halo');
+  const torchFlare = document.getElementById('torch-flare');
+  const torchWideGrad = document.getElementById('torchWideGrad');
+  const torchGrad = document.getElementById('torchBeamGrad');
+  const torchCoreGrad = document.getElementById('torchCoreGrad');
+  const torchGroup = document.getElementById('torch-group');
+
+  const howStage = document.getElementById('how-stage');
+  const ctaSec = document.getElementById('cta');
+
+  // Synchronized arrival + tool-use delay constants (ms)
+  const TOOL_START_DELAY_MS = 650;    // Wait until Hippo settles into place
+  const REVEAL_DELAY_MS = 2650;       // 2.0s of actively using magnifier / cipher wheel before reveal
+
+  const acts = {
+    hero:          "Hi, I'm Professor Hippo, CFP. Shining a light on your calm Sunday!",
+    heroWalk:      'Torch off — coming down with you!',
+    howInspect:    'Let me get in place and inspect this blur...',
+    how:           'Crystal clear! Just one calm weekly drop-in.',
+    ownershipWait: 'Hold on — spinning my brass wheel to crack it...',
+    ownership:     'Deciphered! Every row stays in your Sheet.',
+    pricing:       'Money, money! Two free Sundays first!',
+    cta:           'Click right here to start this Sunday!'
+  };
+
+  // =========================================================
+  // TYPEWRITER ENGINE FOR CLOUD TOOLTIP
+  // =========================================================
+  let typeTimer = null;
+  let lastNoteKey = '';
+
+  const stopTypewriter = () => {
+    if (typeTimer) {
+      clearTimeout(typeTimer);
+      typeTimer = null;
+    }
+    noteEl.classList.remove('is-typing');
+  };
+
+  const setNoteCopy = (key, forceRetype = false) => {
+    const full = acts[key];
+    if (!full) return;
+    if (!forceRetype && key === lastNoteKey) return;
+    lastNoteKey = key;
+
+    stopTypewriter();
+
+    if (reducedMotion) {
+      noteText.textContent = full;
+      return;
+    }
+
+    noteText.textContent = '';
+    noteEl.classList.add('is-typing');
+    let i = 0;
+
+    const stepChar = () => {
+      i++;
+      noteText.textContent = full.slice(0, i);
+      if (i < full.length) {
+        const ch = full[i - 1];
+        const delay = (ch === '.' || ch === '!' || ch === '—') ? 115 : 26;
+        typeTimer = setTimeout(stepChar, delay);
+      } else {
+        typeTimer = setTimeout(() => {
+          noteEl.classList.remove('is-typing');
+          typeTimer = null;
+        }, 650);
+      }
+    };
+    typeTimer = setTimeout(stepChar, 55);
+  };
+
+  const actSections = [...document.querySelectorAll('[data-act-section]')];
+  const dockEls = {};
+  document.querySelectorAll('[data-dock]').forEach(el => {
+    dockEls[el.getAttribute('data-dock')] = el;
+  });
+
+  // Cached layout measurements (updated ONLY on load & resize)
+  let stageW = 156;
+  let stageH = 148;
+  let docScrollHeight = 1;
+  let viewW = window.innerWidth;
+  let viewH = window.innerHeight;
+  let heroAimDeg = 32;
+  const dockCache = {};
+  let sectionCache = [];
+
+  let currentAct = 'hero';
+  let isTorchOff = false;
+  let howUnblurred = reducedMotion;
+  let curX = 0;
+  let curY = 0;
+  let fromX = 0;
+  let fromY = 0;
+  let transitionStart = 0;
+  let transitionDuration = 0;
+  let isFlying = false;
+  let rafId = null;
+  let lastFrameTime = 0;
+
+  // Pending choreography timers (cleared cleanly on act change / replay)
+  let actTimers = [];
+  const scheduleAct = (fn, delay) => {
+    const id = setTimeout(() => {
+      actTimers = actTimers.filter(x => x !== id);
+      fn();
+    }, delay);
+    actTimers.push(id);
+    return id;
+  };
+  const clearActTimers = () => {
+    actTimers.forEach(id => clearTimeout(id));
+    actTimers = [];
+  };
+
+  const updateTorchVisual = (forceRetype = false) => {
+    const showBeam = currentAct === 'hero' && !isTorchOff && heroHeadline.classList.contains('lit');
+    torchOverlay.classList.toggle('on', showBeam);
+    stage.classList.toggle('torch-off', currentAct === 'hero' && isTorchOff);
+    stage.classList.toggle('scroll-follow', currentAct === 'hero' && isTorchOff);
+    heroHeadline.classList.toggle('torch-dimmed', currentAct === 'hero' && isTorchOff);
+    if (torchGroup) {
+      const deg = (currentAct === 'hero' && isTorchOff) ? 6 : heroAimDeg;
+      torchGroup.setAttribute('transform', `translate(28,82) rotate(${deg.toFixed(1)})`);
+    }
+    if (currentAct === 'hero') {
+      setNoteCopy(isTorchOff ? 'heroWalk' : 'hero', forceRetype);
+    }
+  };
+
+  // Compute the hero-local vector spotlight geometry ONCE on load/resize
+  const computeHeroTorchGeometry = () => {
+    const heroDock = dockEls.hero;
+    if (!heroEl || !heroHeadline || !heroDock) return;
+
+    const hr = heroEl.getBoundingClientRect();
+    const h1r = heroHeadline.getBoundingClientRect();
+    const dr = heroDock.getBoundingClientRect();
+    if (!hr.width || !hr.height) return;
+
+    torchOverlay.setAttribute('viewBox', `0 0 ${hr.width.toFixed(1)} ${hr.height.toFixed(1)}`);
+
+    const heroScale = parseFloat(getComputedStyle(stage).getPropertyValue('--hero-scale')) || 1.72;
+    const baseSvgW = viewW <= 760 ? 124 : 144;
+    const baseSvgH = viewW <= 760 ? 114 : 132;
+    const svgW = baseSvgW * heroScale;
+    const svgH = baseSvgH * heroScale;
+
+    const dockCenterX = (dr.left - hr.left) + dr.width / 2;
+    const dockBottomY = (dr.bottom - hr.top);
+    const svgLeft = dockCenterX - svgW / 2;
+    const svgTop = dockBottomY - svgH;
+    const unit = svgW / 144;
+
+    const hx = (h1r.left - hr.left) + h1r.width * 0.48;
+    const hy = (h1r.top - hr.top) + h1r.height * 0.50;
+    const pivotX = svgLeft + 28 * unit;
+    const pivotY = svgTop + 82 * unit;
+
+    let aimDeg = Math.atan2(hy - pivotY, hx - pivotX) * 180 / Math.PI - 180;
+    while (aimDeg <= -180) aimDeg += 360;
+    while (aimDeg > 180) aimDeg -= 360;
+    heroAimDeg = Math.max(8, Math.min(78, aimDeg));
+
+    const rad = heroAimDeg * Math.PI / 180;
+    const ox = svgLeft + (28 - 23 * Math.cos(rad)) * unit;
+    const oy = svgTop + (82 - 23 * Math.sin(rad)) * unit;
+
+    const dx = hx - ox;
+    const dy = hy - oy;
+    const centerDist = Math.hypot(dx, dy) || 1;
+    const ux = dx / centerDist;
+    const uy = dy / centerDist;
+    const nx = -uy;
+    const ny = ux;
+    const baseAng = Math.atan2(uy, ux);
+
+    const h1Left = h1r.left - hr.left;
+    const h1Top = h1r.top - hr.top;
+    const h1Right = h1r.right - hr.left;
+    const h1Bottom = h1r.bottom - hr.top;
+    const corners = [
+      [h1Left - 24, h1Top - 18],
+      [h1Right + 18, h1Top - 18],
+      [h1Left - 24, h1Bottom + 18],
+      [h1Right + 18, h1Bottom + 18]
+    ];
+
+    let minRel = Infinity;
+    let maxRel = -Infinity;
+    let farDist = centerDist;
+    for (let i = 0; i < corners.length; i++) {
+      const cx = corners[i][0] - ox;
+      const cy = corners[i][1] - oy;
+      let rel = Math.atan2(cy, cx) - baseAng;
+      while (rel <= -Math.PI) rel += Math.PI * 2;
+      while (rel > Math.PI) rel -= Math.PI * 2;
+      if (rel < minRel) minRel = rel;
+      if (rel > maxRel) maxRel = rel;
+      const proj = cx * ux + cy * uy;
+      if (proj > farDist) farDist = proj;
+    }
+    farDist += 42;
+
+    const r0 = Math.max(8, 9.5 * unit);
+    const makeCone = (spreadScale, distScale, radiusScale) => {
+      const r = r0 * radiusScale;
+      const d = farDist * distScale;
+      const a1 = baseAng + minRel * spreadScale;
+      const a2 = baseAng + maxRel * spreadScale;
+      const p0a = `${(ox - nx * r).toFixed(1)},${(oy - ny * r).toFixed(1)}`;
+      const p1 = `${(ox + Math.cos(a1) * d).toFixed(1)},${(oy + Math.sin(a1) * d).toFixed(1)}`;
+      const p2 = `${(ox + Math.cos(a2) * d).toFixed(1)},${(oy + Math.sin(a2) * d).toFixed(1)}`;
+      const p0b = `${(ox + nx * r).toFixed(1)},${(oy + ny * r).toFixed(1)}`;
+      return `${p0a} ${p1} ${p2} ${p0b}`;
+    };
+
+    if (torchWide) torchWide.setAttribute('points', makeCone(1.22, 1.04, 1.35));
+    torchPoly.setAttribute('points', makeCone(1.0, 1.0, 1.0));
+    if (torchCore) torchCore.setAttribute('points', makeCone(0.56, 0.94, 0.52));
+
+    if (torchHalo) {
+      torchHalo.setAttribute('cx', hx.toFixed(1));
+      torchHalo.setAttribute('cy', hy.toFixed(1));
+      torchHalo.setAttribute('rx', (h1r.width * 0.62).toFixed(1));
+      torchHalo.setAttribute('ry', (h1r.height * 0.66).toFixed(1));
+    }
+
+    torchFlare.setAttribute('cx', ox.toFixed(1));
+    torchFlare.setAttribute('cy', oy.toFixed(1));
+    torchFlare.setAttribute('r', Math.max(18, 16 * unit).toFixed(1));
+
+    const gx2 = ox + ux * farDist;
+    const gy2 = oy + uy * farDist;
+    [torchWideGrad, torchGrad, torchCoreGrad].forEach(g => {
+      if (!g) return;
+      g.setAttribute('x1', ox.toFixed(1));
+      g.setAttribute('y1', oy.toFixed(1));
+      g.setAttribute('x2', gx2.toFixed(1));
+      g.setAttribute('y2', gy2.toFixed(1));
+    });
+
+    updateTorchVisual(false);
+  };
+
+  const measureLayout = () => {
+    const sy = window.scrollY;
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    stageW = stage.offsetWidth || 156;
+    stageH = stage.offsetHeight || 148;
+    docScrollHeight = document.documentElement.scrollHeight;
+
+    Object.keys(dockEls).forEach(key => {
+      const r = dockEls[key].getBoundingClientRect();
+      dockCache[key] = {
+        left: r.left,
+        top: r.top + sy,
+        bottom: r.bottom + sy,
+        width: r.width,
+        height: r.height
+      };
+    });
+
+    sectionCache = actSections.map(el => ({
+      name: el.getAttribute('data-act-section'),
+      top: el.getBoundingClientRect().top + sy
+    }));
+
+    computeHeroTorchGeometry();
+  };
+
+  const getDockTarget = (actName, sy) => {
+    const d = dockCache[actName];
+    if (!d) return { x: curX, y: curY };
+
+    // Anchor bottom-center of stage to bottom-center of dock
+    let x = d.left + (d.width - stageW) / 2;
+    let y = (d.bottom - sy) - stageH;
+
+    // When scrolled down out of top fold while still in Hero, follow scroll smoothly along right lane
+    if (actName === 'hero' && isTorchOff) {
+      x = Math.min(viewW - stageW - 92, Math.max(92, x));
+      y = Math.min(viewH - stageH - 22, Math.max(168, (d.bottom - stageH) - sy * 0.22));
+    }
+
+    return { x, y };
+  };
+
+  const detectActiveSection = (sy) => {
+    if (sy + viewH >= docScrollHeight - 70) return 'cta';
+    const triggerY = sy + viewH * 0.58;
+    let best = 'hero';
+    for (let i = 0; i < sectionCache.length; i++) {
+      if (sectionCache[i].top <= triggerY) best = sectionCache[i].name;
+    }
+    return best;
+  };
+
+  const triggerHeroTorch = () => {
+    heroHeadline.classList.remove('lit');
+    torchOverlay.classList.remove('on');
+    scheduleAct(() => {
+      heroHeadline.classList.add('lit');
+      updateTorchVisual(false);
+    }, 160);
+  };
+
+  // Delayed Act 2 (#how): wait until Hippo lands -> uses magnifying glass -> then unblur
+  const startHowSequence = (forceReplay) => {
+    if (forceReplay) {
+      howUnblurred = false;
+      howStage.classList.remove('unblurred', 'sweeping');
+      void howStage.offsetWidth;
+    }
+
+    if (reducedMotion) {
+      howStage.classList.add('unblurred');
+      howUnblurred = true;
+      stage.classList.add('is-using-tool');
+      setNoteCopy('how', !!forceReplay);
+      return;
+    }
+
+    if (howUnblurred && !forceReplay) {
+      stage.classList.add('is-using-tool');
+      setNoteCopy('how', false);
+      return;
+    }
+
+    stage.classList.remove('is-using-tool');
+    setNoteCopy('howInspect', true);
+
+    const toolStart = forceReplay ? 180 : TOOL_START_DELAY_MS;
+    const revealAt = forceReplay ? 2000 : REVEAL_DELAY_MS;
+
+    // Step 1: Hippo is in place and raises/uses the magnifying glass
+    scheduleAct(() => {
+      if (currentAct !== 'how') return;
+      stage.classList.add('is-using-tool');
+    }, toolStart);
+
+    // Step 2: After a few seconds of inspecting with the magnifying glass, sweep & unblur
+    scheduleAct(() => {
+      if (currentAct !== 'how') return;
+      howStage.classList.add('sweeping');
+      scheduleAct(() => {
+        if (currentAct !== 'how') return;
+        howStage.classList.add('unblurred');
+        howUnblurred = true;
+        setNoteCopy('how', true);
+      }, 220);
+      scheduleAct(() => {
+        howStage.classList.remove('sweeping');
+      }, 1220);
+    }, revealAt);
+  };
+
+  // Delayed Act 3 (#ownership): exact same delay — wait until Hippo lands -> spins cipher wheel -> then decipher
+  const startOwnershipSequence = (forceReplay) => {
+    if (forceReplay) {
+      resetCipher();
+    }
+
+    if (reducedMotion) {
+      stage.classList.add('is-using-tool');
+      setNoteCopy('ownership', !!forceReplay);
+      return;
+    }
+
+    if (cipherDone && !forceReplay) {
+      stage.classList.add('is-using-tool');
+      setNoteCopy('ownership', false);
+      return;
+    }
+
+    stage.classList.remove('is-using-tool');
+    setNoteCopy('ownershipWait', true);
+
+    const toolStart = forceReplay ? 180 : TOOL_START_DELAY_MS;
+    const revealAt = forceReplay ? 2000 : REVEAL_DELAY_MS;
+
+    // Step 1: Hippo is in place and spins the Caesar cipher wheel
+    scheduleAct(() => {
+      if (currentAct !== 'ownership') return;
+      stage.classList.add('is-using-tool');
+      cipherStatus.className = 'cipher-status decoding';
+      cipherStatus.textContent = 'SHIFT -3 · ALIGNING WHEEL...';
+    }, toolStart);
+
+    // Step 2: After the exact same delay, decipher the text and unfold the sheet
+    scheduleAct(() => {
+      if (currentAct !== 'ownership') return;
+      runCaesarDecipher();
+      setNoteCopy('ownership', true);
+    }, revealAt);
+  };
+
+  const triggerCrabPoof = () => {
+    stage.classList.remove('crab-poof');
+    void stage.offsetWidth;
+    stage.classList.add('crab-poof');
+  };
+
+  const setAct = (nextAct, force) => {
+    if (nextAct === currentAct && !force) return;
+    clearActTimers();
+    currentAct = nextAct;
+    stage.setAttribute('data-act', nextAct);
+    stage.classList.remove('is-using-tool');
+
+    fromX = curX;
+    fromY = curY;
+    transitionStart = performance.now();
+    transitionDuration = reducedMotion ? 0 : (nextAct === 'cta' ? 720 : 540);
+
+    if (nextAct === 'hero') {
+      heroHeadline.classList.add('lit');
+      updateTorchVisual(!!force);
+    } else {
+      torchOverlay.classList.remove('on');
+      stage.classList.remove('torch-off', 'scroll-follow');
+    }
+
+    if (nextAct === 'how') {
+      startHowSequence(!!force);
+    } else if (nextAct === 'ownership') {
+      startOwnershipSequence(!!force);
+    } else if (nextAct === 'pricing') {
+      setNoteCopy('pricing', !!force);
+      triggerCrabPoof();
+    } else if (nextAct === 'cta') {
+      setNoteCopy('cta', !!force);
+      isFlying = true;
+      stage.classList.add('is-flying');
+      ctaSec.classList.remove('hippo-arrived');
+      scheduleAct(() => {
+        isFlying = false;
+        stage.classList.remove('is-flying');
+        if (currentAct === 'cta') ctaSec.classList.add('hippo-arrived');
+      }, 720);
+    }
+
+    if (nextAct !== 'cta') {
+      isFlying = false;
+      stage.classList.remove('is-flying');
+      ctaSec.classList.remove('hippo-arrived');
+    }
+  };
+
+  const tick = (now) => {
+    const dt = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 0.016;
+    lastFrameTime = now;
+
+    const sy = window.scrollY;
+    const tgt = getDockTarget(currentAct, sy);
+    const elapsed = now - transitionStart;
+
+    let settled = false;
+    if (transitionDuration > 0 && elapsed < transitionDuration) {
+      const p = Math.min(1, elapsed / transitionDuration);
+      const easeP = 1 - Math.pow(1 - p, 3);
+      const arcY = (isFlying && currentAct === 'cta') ? (-Math.sin(p * Math.PI) * 86) : 0;
+      curX = fromX + (tgt.x - fromX) * easeP;
+      curY = fromY + (tgt.y - fromY) * easeP + arcY;
+    } else if (reducedMotion) {
+      curX = tgt.x;
+      curY = tgt.y;
+      settled = true;
+    } else {
+      const dx = tgt.x - curX;
+      const dy = tgt.y - curY;
+      if (Math.abs(dx) < 0.4 && Math.abs(dy) < 0.4) {
+        curX = tgt.x;
+        curY = tgt.y;
+        settled = true;
+      } else {
+        const alpha = 1 - Math.exp(-15 * dt);
+        curX += dx * alpha;
+        curY += dy * alpha;
+      }
+    }
+
+    stage.style.transform = `translate3d(${curX.toFixed(1)}px,${curY.toFixed(1)}px,0)`;
+
+    if (settled) {
+      rafId = null;
+      lastFrameTime = 0;
+    } else {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const wake = () => {
+    if (rafId === null) {
+      lastFrameTime = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const onScroll = () => {
+    const sy = window.scrollY;
+    const nextTorchOff = sy > 36;
+    if (nextTorchOff !== isTorchOff) {
+      isTorchOff = nextTorchOff;
+      updateTorchVisual(false);
+    }
+    const next = detectActiveSection(sy);
+    if (next !== currentAct) setAct(next, false);
+    wake();
+  };
+
+  const replayCurrentAct = () => {
+    stage.classList.remove('note-hidden');
+    if (currentAct === 'hero') {
+      if (isTorchOff) {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      } else {
+        setNoteCopy('hero', true);
+        triggerHeroTorch();
+      }
+    } else if (currentAct === 'how') {
+      clearActTimers();
+      startHowSequence(true);
+    } else if (currentAct === 'ownership') {
+      clearActTimers();
+      startOwnershipSequence(true);
+    } else if (currentAct === 'pricing') {
+      setNoteCopy('pricing', true);
+      triggerCrabPoof();
+    } else if (currentAct === 'cta') {
+      setNoteCopy('cta', true);
+      isFlying = true;
+      stage.classList.add('is-flying');
+      scheduleAct(() => { isFlying = false; stage.classList.remove('is-flying'); }, 550);
+    }
+  };
+
+  actor.addEventListener('click', replayCurrentAct);
+  actor.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replayCurrentAct(); }
+  });
+  noteClose.addEventListener('click', e => {
+    e.stopPropagation();
+    stage.classList.add('note-hidden');
+  });
+
+  // Initial layout measure & placement
+  measureLayout();
+  const initSy = window.scrollY;
+  isTorchOff = initSy > 36;
+  const initAct = detectActiveSection(initSy);
+  currentAct = initAct;
+  stage.setAttribute('data-act', initAct);
+
+  const initTgt = getDockTarget(currentAct, initSy);
+  curX = initTgt.x;
+  curY = initTgt.y;
+  stage.style.transform = `translate3d(${curX.toFixed(1)}px,${curY.toFixed(1)}px,0)`;
+
+  if (currentAct === 'hero') {
+    if (!isTorchOff) {
+      setNoteCopy('hero', true);
+      triggerHeroTorch();
+    } else {
+      heroHeadline.classList.add('lit');
+      updateTorchVisual(true);
+    }
+  } else if (currentAct === 'how') {
+    heroHeadline.classList.add('lit');
+    startHowSequence(false);
+  } else if (currentAct === 'ownership') {
+    heroHeadline.classList.add('lit');
+    startOwnershipSequence(false);
+  } else if (currentAct === 'pricing') {
+    heroHeadline.classList.add('lit');
+    setNoteCopy('pricing', true);
+    triggerCrabPoof();
+  } else if (currentAct === 'cta') {
+    heroHeadline.classList.add('lit');
+    setNoteCopy('cta', true);
+    ctaSec.classList.add('hippo-arrived');
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      measureLayout();
+      wake();
+    }, 100);
+  }, { passive: true });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      measureLayout();
+      wake();
+    });
+  }
+})();
+</script>
+</body>
+</html>
