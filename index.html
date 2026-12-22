@@ -760,6 +760,25 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
   .js .hero h1.torch-headline{opacity:1!important;filter:none!important}
   .type-cursor{display:none!important}
 }
+
+/* placeholders: hero sample sheet, live count, kit card */
+.hero-sheet{position:absolute;right:44px;top:104px;width:340px;z-index:1;color:var(--fg);pointer-events:none}
+.hero-sheet .sheet-grid tbody{filter:blur(3.5px);user-select:none}
+.hero-sheet .sheet-tag{background:var(--green-100);border:1px solid var(--green-300);color:var(--green-700)}
+.hero-sheet figcaption{margin-top:10px;font:500 13px/1.3 "IBM Plex Sans",sans-serif;color:var(--paper);opacity:.86}
+.hcount{margin:16px 0 0;font:400 15px/1.4 "IBM Plex Sans",sans-serif;opacity:.9}
+.hcount b{font-weight:600}
+.kit{margin-top:28px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--border);padding:28px 30px}
+.kit-tag{display:inline-block;margin-bottom:10px;font:600 11px/1 "IBM Plex Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:var(--surface-sub);border:1px solid var(--border);padding:5px 8px}
+.kit h3{margin:0 0 8px;font:700 22px/1.1 "Satoshi",sans-serif}
+.sec .kit p{max-width:52ch;margin:0 0 8px}
+.kit-left{color:var(--red);font:600 14px/1.3 "IBM Plex Sans",sans-serif}
+.kit-sample{display:inline-block;margin-top:6px;font:500 15px/1.3 "IBM Plex Sans",sans-serif;color:var(--fg)}
+.kit-buy{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.kit-price{font:700 34px/1 "Satoshi",sans-serif}
+.kit-price small{font:400 14px/1 "IBM Plex Sans",sans-serif;color:var(--muted)}
+@media (max-width:960px){.hero-sheet{position:relative;right:auto;top:auto;width:100%;max-width:420px;margin:0 0 56px}}
+@media (max-width:760px){.kit{grid-template-columns:1fr}.kit-buy{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -837,7 +856,26 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
         </a>
         <a class="ghost" href="#how">See how it works</a>
       </div>
+      <p class="hcount" id="hcount" data-live-count><b>[Live count]</b> rows and <b>[live count]</b> receipts organized this week.</p>
     </div>
+
+    <figure class="hero-sheet" aria-label="Sample Pocket Sunday sheet with example rows, blurred">
+      <div class="sheet-card">
+        <div class="sheet-bar">
+          <span class="sheet-file"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path d="M29 4H11a3 3 0 0 0-3 3v34a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3V15z" fill="#0F9D58"/><path d="M29 4v8a3 3 0 0 0 3 3h8z" fill="#87CEAC"/><path d="M14 22h20v14H14z" fill="#fff"/><path d="M14 27h20M14 32h20M22 22v14" stroke="#0F9D58" stroke-width="1.6"/></svg><span>Pocket_Sunday_Sample</span></span>
+          <span class="sheet-tag">Synced</span>
+        </div>
+        <table class="sheet-grid">
+          <thead><tr><th>Date</th><th>Item</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Dec 14</td><td>Groceries</td><td class="num neg">-$86</td></tr>
+            <tr><td>Dec 15</td><td>Transit pass</td><td class="num neg">-$32</td></tr>
+            <tr><td>Dec 16</td><td>Paycheck</td><td class="num">$2,400</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Placeholder image: swap in a finished sample sheet.</figcaption>
+    </figure>
 
     <!-- Dedicated Act 1 dock in the bottom-right of the hero -->
     <div class="hippo-dock hero-dock" data-dock="hero" aria-hidden="true"></div>
@@ -1019,6 +1057,23 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
           </a>
         </article>
       </div>
+
+      <aside class="kit" data-reveal aria-label="Sheet Kit, sold outside the app">
+        <div>
+          <span class="kit-tag">Outside the app</span>
+          <h3>Solo Sunday Sheet Kit</h3>
+          <p>[Placeholder] A ready-made Google Sheet for one calm weekly review. One-time purchase, yours to keep.</p>
+          <p class="kit-left">[Placeholder] Launch window: first 100 kits at this price, [N] left.</p>
+          <a class="kit-sample" href="/sample">See a finished sample sheet</a>
+        </div>
+        <div class="kit-buy">
+          <div class="kit-price">$19 <small>one time</small></div>
+          <a class="btn k" href="/kit">
+            <span>Get the kit</span>
+            <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -1265,6 +1320,13 @@ footer a:hover{color:var(--paper);text-decoration:underline;text-underline-offse
   setInterval(() => {
     if (root.dataset.themeMode === 'auto') applyTheme('auto', false);
   }, 60000);
+
+  // Live count caption: fills from window.PS_STATS = {rows, receipts} when provided
+  (function () {
+    const c = document.getElementById('hcount'), st = window.PS_STATS;
+    if (!c || !st || !(st.rows >= 0) || !(st.receipts >= 0)) return;
+    c.textContent = st.rows.toLocaleString() + ' rows and ' + st.receipts.toLocaleString() + ' receipts organized this week.';
+  })();
 
   // Subtle scroll reveals
   const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
